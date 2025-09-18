@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobs - Students for Students</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display.swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* A very light gray background */
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            background-color: #4f46e5; /* Indigo color for underline */
+            transition: all 0.3s ease-in-out;
+            transform: translateX(-50%);
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link:hover {
+            color: #1e293b; /* Darker text on hover */
+        }
+        .portal-link:hover .link-arrow {
+            transform: translateX(2px);
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Header & Navigation Bar -->
+    <header class="bg-white/30 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="home.html" class="text-xl font-bold text-indigo-600">EDUSPARK</a>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="home.html" class="nav-link text-gray-600 font-medium">Home</a>
+                <a href="features.html" class="nav-link text-gray-600 font-medium">Features</a>
+                <a href="skill.html" class="nav-link text-gray-600 font-medium">Skills</a>
+                <a href="roadmap.html" class="nav-link text-gray-600 font-medium">Road Map</a>
+                <a href="job.html" class="nav-link text-indigo-600 font-semibold active">Jobs</a>
+                <a href="#" class="nav-link text-gray-600 font-medium">About Us</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-700 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 space-y-2">
+            <a href="home.html" class="block text-gray-600 font-medium py-2">Home</a>
+            <a href="features.html" class="block text-gray-600 font-medium py-2">Features</a>
+            <a href="skill.html" class="block text-gray-600 font-medium py-2">Skills</a>
+            <a href="roadmap.html" class="block text-gray-600 font-medium py-2">Road Map</a>
+            <a href="job.html" class="block text-indigo-600 font-semibold py-2 rounded-md bg-indigo-50">Jobs</a>
+            <a href="#" class="block text-gray-600 font-medium py-2">About Us</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+        <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-800 mb-2">Find Your Next Opportunity</h1>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">Explore top job portals tailored for students and professionals in tech and beyond.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+
+            <!-- Global Job Portals -->
+            <section id="global-portals" class="bg-white rounded-xl shadow-lg p-6 lg:p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-500 mr-3"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                    Global Job Portals
+                </h2>
+                <div class="space-y-4">
+                    <!-- LinkedIn Jobs -->
+                    <a href="https://linkedin.com/jobs" target="_blank" rel="noopener noreferrer" class="portal-link block p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                        <h3 class="font-semibold text-indigo-600">LinkedIn Jobs</h3>
+                        <p class="text-sm text-gray-600 mt-1">Professional network and job search with Python filters.</p>
+                    </a>
+                    <!-- Indeed -->
+                    <a href="https://indeed.com" target="_blank" rel="noopener noreferrer" class="portal-link block p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                        <h3 class="font-semibold text-indigo-600">Indeed</h3>
+                        <p class="text-sm text-gray-600 mt-1">Massive job aggregator across countries and industries.</p>
+                    </a>
+                    <!-- Glassdoor -->
+                    <a href="https://glassdoor.com" target="_blank" rel="noopener noreferrer" class="portal-link block p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                        <h3 class="font-semibold text-indigo-600">Glassdoor</h3>
+                        <p class="text-sm text-gray-600 mt-1">Job search + salary insights + reviews.</p>
+                    </a>
+                    <!-- More global portals... -->
+                </div>
+            </section>
+
+            <!-- Tech-Specific Job Portals -->
+            <section id="tech-portals" class="bg-white rounded-xl shadow-lg p-6 lg:p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-500 mr-3"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    Tech-Specific Portals
+                </h2>
+                <div class="space-y-4">
+                    <a href="https://stackoverflow.com/jobs" target="_blank" rel="noopener noreferrer" class="portal-link block p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                        <h3 class="font-semibold text-indigo-600">Stack Overflow Jobs</h3>
+                        <p class="text-sm text-gray-600 mt-1">Now redirects to Google Jobs or Remote OK.</p>
+                    </a>
+                     <a href="https://wellfound.com" target="_blank" rel="noopener noreferrer" class="portal-link block p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                        <h3 class="font-semibold text-indigo-600">AngelList Talent (Wellfound)</h3>
+                        <p class="text-sm text-gray-600 mt-1">Startup-focused tech jobs.</p>
+                    </a>
+                    <a href="https://hired.com" target="_blank" rel="noopener noreferrer" class="portal-link block p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                        <h3 class="font-semibold text-indigo-600">Hired</h3>
+                        <p class="text-sm text-gray-600 mt-1">Python, backend, and ML roles (via profile vetting).</p>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Remote-Only Job Portals -->
+            <section id="remote-portals" class="bg-white rounded-xl shadow-lg p-6 lg:p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-sky-500 mr-3"><path d="M11.5 12.5c0-2.5 3-2.5 3 0"/><path d="M11.5 12.5c0-2.5 3-2.5 3 0"/><path d="M12.5 12.5a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"/><path d="M12.5 12.5a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"/><path d="M12.5 12.5a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"/><path d="M22 12.5a10 10 0 1 0-20 0 10 10 0 0 0 20 0Z"/></svg>
+                    Remote-Only Portals
+                </h2>
+                <div class="space-y-4">
+                    <a href="https://remoteok.com" target="_blank" rel="noopener noreferrer" class="portal-link block p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                        <h3 class="font-semibold text-indigo-600">Remote OK</h3>
+                        <p class="text-sm text-gray-600 mt-1">Tech-heavy remote jobs.</p>
+                    </a>
+                    <a href="https://weworkremotely.com" target="_blank" rel="noopener noreferrer" class="portal-link block p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                        <h3 class="font-semibold text-indigo-600">We Work Remotely</h3>
+                        <p class="text-sm text-gray-600 mt-1">Dev, ML, Data, Design remote jobs.</p>
+                    </a>
+                </div>
+            </section>
+
+            <!-- India-Specific Job Portals -->
+            <section id="india-portals" class="bg-white rounded-xl shadow-lg p-6 lg:p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-orange-500 mr-3"><path d="M20.53 18.33a2.48 2.48 0 1 0-2.86-3.86 2.48 2.48 0 0 0 2.86 3.86Z"/><path d="M12 12a2.48 2.48 0 1 0-2.86-3.86A2.48 2.48 0 0 0 12 12Z"/><path d="M4.67 6.83a2.48 2.48 0 1 0-2.86-3.86 2.48 2.48 0 0 0 2.86 3.86Z"/><path d="m6.5 8.5 3 3"/><path d="m14 14 3.5 3.5"/><path d="M13 6.5 11 8.5"/><path d="m6.5 13-2.5 2.5"/><path d="m15.5 5-3 3"/><path d="m4.5 20.5 3-3"/><path d="m13.5 20.5-3-3"/></svg>
+                    India-Specific Portals
+                </h2>
+                <div class="space-y-4">
+                     <a href="https://naukri.com" target="_blank" rel="noopener noreferrer" class="portal-link block p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                        <h3 class="font-semibold text-indigo-600">Naukri.com</h3>
+                        <p class="text-sm text-gray-600 mt-1">India’s largest job portal.</p>
+                    </a>
+                    <a href="https://instahyre.com" target="_blank" rel="noopener noreferrer" class="portal-link block p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                        <h3 class="font-semibold text-indigo-600">Instahyre</h3>
+                        <p class="text-sm text-gray-600 mt-1">AI-based job matching (tech-focused).</p>
+                    </a>
+                     <a href="https://iimjobs.com" target="_blank" rel="noopener noreferrer" class="portal-link block p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                        <h3 class="font-semibold text-indigo-600">iimjobs.com</h3>
+                        <p class="text-sm text-gray-600 mt-1">Mid/senior roles in data, analytics, and finance.</p>
+                    </a>
+                </div>
+            </section>
+            
+            <!-- Freelance Platforms -->
+            <section id="freelance-portals" class="lg:col-span-2 bg-white rounded-xl shadow-lg p-6 lg:p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-purple-500 mr-3"><path d="M12 22a7 7 0 0 0 7-7h-2a5 5 0 0 1-5 5v2Z"/><path d="M12 2a7 7 0 0 1 7 7h-2a5 5 0 0 0-5-5V2Z"/><path d="M2 12a7 7 0 0 0 7 7v-2a5 5 0 0 1-5-5H2Z"/><path d="M22 12a7 7 0 0 1-7 7v-2a5 5 0 0 0 5-5h2Z"/></svg>
+                    Freelance & Contract Platforms
+                </h2>
+                <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+                     <a href="https://upwork.com" target="_blank" rel="noopener noreferrer" class="portal-link block p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                        <h3 class="font-semibold text-indigo-600">Upwork</h3>
+                        <p class="text-sm text-gray-600 mt-1">Freelancing platform for Python, ML, scripting.</p>
+                    </a>
+                    <a href="https://freelancer.com" target="_blank" rel="noopener noreferrer" class="portal-link block p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                        <h3 class="font-semibold text-indigo-600">Freelancer</h3>
+                        <p class="text-sm text-gray-600 mt-1">Bidding-based freelance work.</p>
+                    </a>
+                    <a href="https://fiverr.com" target="_blank" rel="noopener noreferrer" class="portal-link block p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                        <h3 class="font-semibold text-indigo-600">Fiverr</h3>
+                        <p class="text-sm text-gray-600 mt-1">Sell microservices (Python automation, scripts).</p>
+                    </a>
+                     <a href="https://toptal.com" target="_blank" rel="noopener noreferrer" class="portal-link block p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                        <h3 class="font-semibold text-indigo-600">Toptal</h3>
+                        <p class="text-sm text-gray-600 mt-1">High-end vetted freelance network.</p>
+                    </a>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- JavaScript for Mobile Menu -->
+    <script>
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

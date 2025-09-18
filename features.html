@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - Students for Students</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #4f46e5; /* indigo-600 */
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        /* Simple animation for modal */
+        #jobModal.hidden {
+            display: none;
+        }
+        #jobModal {
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        #modal-content {
+            animation: scaleUp 0.3s ease-out;
+        }
+        @keyframes scaleUp {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-slate-800">
+
+    <!-- Header & Navigation Bar -->
+    <header class="bg-white/30 backdrop-blur-lg shadow-sm sticky top-0 z-40">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="home.html" class="text-xl font-bold text-indigo-600">EDUSPARK</a>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="home.html" class="nav-link text-gray-600 font-medium">Home</a>
+                <a href="features.html" class="nav-link text-indigo-600 font-semibold active">Features</a>
+                <a href="skill.html" class="nav-link text-gray-600 font-medium">Skill</a>
+                <a href="roadmap.html" class="block text-gray-600 font-medium py-2">Road Map</a>
+                <a href="job.html" class="nav-link text-gray-600 font-medium">Jobs</a>
+                <a href="#" class="nav-link text-gray-600 font-medium">About Us</a>
+
+                <!-- Search Bar -->
+                <div class="relative">
+                    <input type="text" placeholder="Search..." class="px-4 py-2 border border-gray-300 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition">
+                    <button class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-600 focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-100">Home</a>
+                <a href="features.html" class="block px-3 py-2 rounded-md text-base font-medium text-indigo-600 bg-indigo-50">Features</a>
+                <a href="skill.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-100">Skill</a>
+                <a href="job.html" class="nav-link text-gray-600 font-medium">Jobs</a>
+                <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-100">About Us</a>
+                 <!-- Mobile Search -->
+                 <div class="px-2 pt-4">
+                     <div class="relative">
+                         <input type="text" placeholder="Search..." class="w-full px-4 py-2 border border-gray-300 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition">
+                         <button class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                         </button>
+                     </div>
+                   </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-800 mb-2">Explore Popular Languages</h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">Click on any language to view job roles, required skills, and learning resources.</p>
+        </div>
+
+        <!-- Language Buttons Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+            
+            <!-- Python -->
+            <a href="#" data-language="Python" class="language-card group flex flex-col items-center justify-center p-6 bg-white rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-in-out">
+                <div class="w-16 h-16 mb-4 text-blue-500 transition-transform duration-300 group-hover:scale-110">
+                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><title>Python</title><path d="M23.193 9.31H12.42v1.545h9.227c-.256 1.442-1.07 2.68-2.31 3.51-.765.42-1.714.65-2.83.65-3.322 0-6.01-2.697-6.01-6.01s2.688-6.01 6.01-6.01c1.63 0 3.09.645 4.18 1.68l1.11-1.125C19.782 2.7 17.863 1.55 15.497 1.55c-5.18 0-9.38 4.2-9.38 9.38s4.2 9.38 9.38 9.38c2.463 0 4.542-1.034 6.13-2.688.8-.823 1.34-1.92 1.55-3.32h-6.28v-1.545h10.773c.04.28.06.56.06.845 0 2.8-.78 5.43-2.58 7.33l-.01.01zM11.58 24H.807v-1.545h9.227c-.256-1.442-1.07-2.68-2.31-3.51-.765.42-1.714.65-2.83-.65-3.322 0-6.01-2.697-6.01-6.01S2.688 6.275 6.01 6.275c1.63 0 3.09.645 4.18 1.68l1.11-1.125C9.782 5.015 7.863 3.865 5.497 3.865c-5.18 0-9.38 4.2-9.38 9.38s4.2 9.38 9.38 9.38c2.463 0 4.542-1.034 6.13-2.688.8-.823 1.34-1.92 1.55-3.32H.807v-1.545h10.773c.04.28.06.56.06.845 0 2.8-.78 5.43-2.58 7.33l-.01.01z"/></svg>
+                </div>
+                <h3 class="font-bold text-lg text-gray-800">Python</h3>
+                <p class="text-sm text-gray-500 mt-1">AI, Data Science, Web</p>
+            </a>
+            
+            <!-- Go -->
+            <a href="#" data-language="Go" class="language-card group flex flex-col items-center justify-center p-6 bg-white rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-in-out">
+                <div class="w-16 h-16 mb-4 text-cyan-500 transition-transform duration-300 group-hover:scale-110">
+                   <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><title>Go</title><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm-.33 2.145h.66v3.25h2.25v.66h-2.91v-3.91zm5.95 2.155c.345 0 .66.075.945.225.285.15.525.36.72.63.195.27.345.6.45 1.005.105.405.15.855.15 1.35 0 .51-.045.975-.15 1.41-.105.42-.255.795-.45 1.125-.195.33-.435.6-.72.825-.285.225-.6.375-.945.45l2.145 2.655h-.855l-2.07-2.58h-1.5v2.58h-.66V3.64h2.91c.36 0 .675.045.945.135.27.09.51.225.705.405.195.18.345.42.45.705.105.285.15.615.15.99 0 .435-.06.81-.18 1.125-.12.315-.285.57-.495.765-.21.195-.465.33-.765.405-.3.075-.66.12-1.065.12h-1.08V4.3h1.08c.525 0 .975.09 1.35.27.375.18.675.45.9.81.225.36.33.795.33 1.305 0 .42-.075.795-.225 1.125-.15.33-.36.6-.63.825-.27.225-.6.375-.99.45-.39.075-.825.12-1.305.12h-2.07v.66h2.25c.555 0 1.065-.09 1.53-.27.465-.18.87-.45 1.215-.81.345-.36.615-.795.81-1.305.195-.51.285-1.08.285-1.71 0-.6-.09-1.155-.285-1.665-.195-.51-.465-.96-.81-1.35-.345-.39-.765-.69-1.26-.9-.495-.21-.065-.315-1.71-.315z"/></svg>
+                </div>
+                <h3 class="font-bold text-lg text-gray-800">Go</h3>
+                <p class="text-sm text-gray-500 mt-1">Backend, Concurrency</p>
+            </a>
+
+            <!-- Rust -->
+            <a href="#" data-language="Rust" class="language-card group flex flex-col items-center justify-center p-6 bg-white rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-in-out">
+                <div class="w-16 h-16 mb-4 text-orange-600 transition-transform duration-300 group-hover:scale-110">
+                   <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><title>Rust</title><path d="M24 12.352c0-1.26-.22-2.484-.633-3.633L16.202 12l7.165 3.281c.413-1.15.633-2.373.633-3.633zM.001 11.648c0 1.26.22 2.484.633 3.633L7.8 12l-7.166-3.281A10.33 10.33 0 0 0 0 11.648zM15.41 2.219l-4.43 8.225L2.835 5.86c1.4-.98 3.033-1.63 4.81-1.772L15.41 2.22zM8.59 21.781l4.43-8.225 8.145 4.584c-1.4.98-3.033 1.63-4.81 1.772l-7.765 1.869zM14.62 12l-2.62-4.872L9.38 12l2.62 4.871L14.62 12z"/></svg>
+                </div>
+                <h3 class="font-bold text-lg text-gray-800">Rust</h3>
+                <p class="text-sm text-gray-500 mt-1">Systems, Performance</p>
+            </a>
+
+            <!-- Java -->
+            <a href="#" data-language="Java" class="language-card group flex flex-col items-center justify-center p-6 bg-white rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-in-out">
+                <div class="w-16 h-16 mb-4 text-red-500 transition-transform duration-300 group-hover:scale-110">
+                   <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><title>Java</title><path d="M11.353 0c-2.49 0-4.044.47-5.027 1.012C4.332 2.203 2.94 4.09 2.94 6.42c0 2.85 2.22 4.14 3.48 4.65l-1.89 2.52c-.36.45-.63 1.11-.63 1.83 0 1.26.81 2.22 1.86 2.22.69 0 1.23-.33 1.56-.84l2.13-3.21c.21-.33.36-.69.36-1.11 0-.42-.15-.78-.36-1.11l-1.83-2.34c-.21-.27-.21-.63 0-.9.21-.27.57-.27.78 0l3.18 4.05c.21.27.51.42.84.42.33 0 .63-.15.84-.42l3.18-4.05c.21-.27.57-.27.78 0 .21.27.21.63 0 .9l-1.83 2.34c-.21.33-.36.69-.36 1.11 0 .42.15.78.36 1.11l2.13 3.21c.33.51.87.84 1.56.84 1.05 0 1.86-.96 1.86-2.22 0-.72-.27-1.38-.63-1.83l-1.89-2.52c1.26-.51 3.48-1.8 3.48-4.65 0-2.33-1.39-4.21-3.39-5.40C15.397.47 13.842 0 11.353 0zm-.03 1.44c1.62 0 2.82.33 3.63.78 1.17.63 2.07 1.89 2.07 3.93 0 1.95-1.29 2.94-2.43 3.42-.33.15-.45.51-.33.84.12.33.51.45.84.33 1.44-.66 3.3-1.92 3.3-4.59 0-2.43-1.26-4.02-2.91-5.01C14.773 1.13 13.363.03 11.323.03c-2.04 0-3.45 1.1-4.23 2.19-1.65 2.28-1.11 4.35.93 4.35.33 0 .63-.18.75-.48.18-.51-.15-1.05-.69-1.2-1.23-.36-1.53-1.5-1.17-2.43.33-.87 1.14-1.44 2.1-1.44zM24 19.86c0 .72-.48 1.29-1.32 1.29-.81 0-1.32-.57-1.32-1.29s.51-1.29 1.32-1.29c.84 0 1.32.57 1.32 1.29z"/></svg>
+                </div>
+                <h3 class="font-bold text-lg text-gray-800">Java</h3>
+                <p class="text-sm text-gray-500 mt-1">Enterprise, Android</p>
+            </a>
+
+            <!-- C++ -->
+            <a href="#" data-language="C++" class="language-card group flex flex-col items-center justify-center p-6 bg-white rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-in-out">
+                <div class="w-16 h-16 mb-4 text-blue-700 transition-transform duration-300 group-hover:scale-110">
+                   <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><title>C++</title><path d="M13.633 10.333h-3.266v3.267h-1.7v-3.267H5.4v-1.7h3.267V5.367h1.7v3.266h3.266v1.7zm4.965-4.966c-.197-.197-.43-.345-.69-.434-.26-.09-.53-.134-.81-.134h-1.22c-.29 0-.57.045-.83.134-.26.09-.49.237-.69.434-.2.2-.34.43-.43.69-.09.26-.13.54-.13.83v1.22c0 .28.04.56.13.82.09.26.23.49.43.69.2.2.43.34.69.43.26.09.54.13.83.13h1.22c.28 0 .55-.04.81-.13.26-.09.49-.23.69-.43.2-.2.34-.43.43-.69.09-.26.13-.54.13-.82V6.2c0-.29-.04-.57-.13-.83a1.92 1.92 0 0 0-.43-.69zm-1.7 3.864h-1.22V8.01h1.22v1.22zm0-1.7h-1.22V6.2h1.22v1.7zM3.482 12c0 4.694 3.824 8.518 8.518 8.518S20.518 16.694 20.518 12 16.694 3.482 12 3.482A8.52 8.52 0 0 0 3.482 12zm8.518 6.815c-3.76 0-6.814-3.055-6.814-6.815S8.24 5.185 12 5.185s6.814 3.055 6.814 6.815-3.054 6.815-6.814 6.815z"/></svg>
+                </div>
+                <h3 class="font-bold text-lg text-gray-800">C++</h3>
+                <p class="text-sm text-gray-500 mt-1">Gaming, Systems</p>
+            </a>
+
+            <!-- C -->
+            <a href="#" data-language="C" class="language-card group flex flex-col items-center justify-center p-6 bg-white rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-in-out">
+                <div class="w-16 h-16 mb-4 text-gray-600 transition-transform duration-300 group-hover:scale-110">
+                   <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><title>C</title><path d="M12.195 0C5.035 0 0 4.908 0 12.012c0 7.104 4.887 11.976 12.195 11.976 2.367 0 4.548-.564 5.952-1.728 1.176-.948 1.62-1.956 1.62-3.144 0-1.428-.816-2.58-2.328-2.58-.936 0-1.632.48-2.232 1.224-.624.78-1.056 1.74-2.928 1.74-2.124 0-3.6-1.92-3.6-4.476 0-2.556 1.476-4.476 3.6-4.476 1.872 0 2.304.96 2.928 1.74.6.744 1.296 1.224 2.232 1.224 1.512 0 2.328-1.152 2.328-2.58 0-1.188-.444-2.196-1.62-3.144C16.743.564 14.562 0 12.195 0zm-.084 2.808c2.976 0 5.436 1.632 6.552 4.152.192.408.264.816.264 1.26 0 1.044-.54 1.764-1.488 1.764-.912 0-1.62-.648-2.22-1.452-.6-.828-1.116-2.028-3.108-2.028-1.776 0-2.832 1.272-2.832 3.504 0 2.22 1.056 3.492 2.832 3.492 1.992 0 2.508-1.2 3.108-2.028.6-.804 1.308-1.452 2.22-1.452.948 0 1.488.72 1.488 1.764 0 .444-.072.852-.264 1.26-1.116 2.52-3.576 4.152-6.552 4.152C7.323 21.192 3.879 17.22 3.879 12.012S7.323 2.808 12.11 2.808z"/></svg>
+                </div>
+                <h3 class="font-bold text-lg text-gray-800">C</h3>
+                <p class="text-sm text-gray-500 mt-1">Embedded, OS</p>
+            </a>
+
+            <!-- JavaScript -->
+            <a href="#" data-language="JavaScript" class="language-card group flex flex-col items-center justify-center p-6 bg-white rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-in-out">
+                <div class="w-16 h-16 mb-4 text-yellow-500 transition-transform duration-300 group-hover:scale-110">
+                   <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><title>JavaScript</title><path d="M0 0h24v24H0V0zm22.034 18.262c-1.48 2.33-3.28 3.43-5.31 3.43-1.63 0-2.89-.6-3.8-1.87L14.43 21.6c.15.21.36.39.63.54.27.15.54.21.84.21.87 0 1.62-.42 2.25-1.26.6-.81.9-1.92.9-3.33V12h2.97v6.262zm-8.03-6.232c-1.28-2.08-3.02-3.12-5.19-3.12-1.44 0-2.64.45-3.6 1.35-.99.9-1.47 2.1-1.47 3.57 0 1.5.48 2.73 1.44 3.69.96.96 2.16 1.44 3.6 1.44 1.41 0 2.61-.42 3.6-1.26.99-.84 1.62-1.95 1.89-3.33H9.42v-2.31h5.88c-.09.99-.33 1.89-.72 2.7-.39.81-.93 1.47-1.62 1.98-1.53 1.05-3.33 1.56-5.4 1.56-2.52 0-4.59-.84-6.21-2.52-1.62-1.68-2.43-3.84-2.43-6.48 0-2.61.81-4.74 2.43-6.42C5.46 1.11 7.53.27 10.02.27c2.31 0 4.23.81 5.76 2.43l-2.19 2.19c-1.08-1.02-2.31-1.53-3.66-1.53-1.68 0-3.12.63-4.32 1.89-1.2 1.26-1.8 2.79-1.8 4.59 0 .54.06 1.05.18 1.53h7.26v-2.25z"/></svg>
+                </div>
+                <h3 class="font-bold text-lg text-gray-800">JavaScript</h3>
+                <p class="text-sm text-gray-500 mt-1">Web, Frontend, Backend</p>
+            </a>
+
+            <!-- TypeScript -->
+            <a href="#" data-language="TypeScript" class="language-card group flex flex-col items-center justify-center p-6 bg-white rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-in-out">
+                <div class="w-16 h-16 mb-4 text-blue-600 transition-transform duration-300 group-hover:scale-110">
+                   <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><title>TypeScript</title><path d="M1.5 0 h 21 v 21 h-21z M 3.18,3.12 h 17.64 v 17.64 h-17.64 z M 4.86,4.86 v 14.28 h 14.28 v-14.28 z M 9.2,9.66 l 0.99,2.79 h 0.08 l 1.01,-2.79 h 1.87 l -2.13,5.19 h-1.54 l -2.14,-5.19 h 1.86 z m 3.14,-1.84 h -3.6 v 1.3 h 1.35 v 5.76 h 1.45 v-5.76 h 1.25 v-1.3 z m 3.92,0.36 c 0.53,0.3 0.94,0.71 1.23,1.21 c 0.29,0.5 0.44,1.06 0.44,1.69 c 0,0.64 -0.15,1.2 -0.44,1.69 c -0.29,0.5 -0.7,0.9 -1.23,1.21 c -0.53,0.3 -1.13,0.45 -1.79,0.45 h -1.41 v -6.6 h 1.62 c 0.61,0 1.15,0.15 1.58,0.35 z m -0.2,2.94 c 0.22,-0.2 0.38,-0.47 0.5,-0.81 c 0.12,-0.34 0.18,-0.72 0.18,-1.14 c 0,-0.42 -0.06,-0.81 -0.18,-1.14 c -0.12,-0.34 -0.28,-0.6 -0.5,-0.8 c -0.22,-0.2 -0.48,-0.34 -0.78,-0.43 c -0.3,-0.08 -0.6,-0.12 -0.88,-0.12 h -0.16 v 5.12 h 0.32 c 0.88,0 1.54,-0.27 1.98,-0.68 z"/></svg>
+                </div>
+                <h3 class="font-bold text-lg text-gray-800">TypeScript</h3>
+                <p class="text-sm text-gray-500 mt-1">Typed JavaScript</p>
+            </a>
+
+            <!-- Swift -->
+             <a href="#" data-language="Swift" class="language-card group flex flex-col items-center justify-center p-6 bg-white rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-in-out">
+                <div class="w-16 h-16 mb-4 text-orange-500 transition-transform duration-300 group-hover:scale-110">
+                   <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><title>Swift</title><path d="M21.393 12.162c-1.748-.06-3.411-1.02-5.048-2.88-2.16-2.43-3.924-6.03-3.924-6.03s-1.05 1.95-1.02 3.12c.045 1.77 1.515 3.285 1.515 3.285s-1.125.75-2.415.75c-1.29 0-2.31-1.2-2.31-1.2s-2.07 1.26-2.07 4.02c0 2.76 2.07 4.02 2.07 4.02s-1.02 1.2-2.31 1.2c-1.29 0-2.415-.75-2.415-.75s1.47 1.515 1.515 3.285c.03 1.17-1.02 3.12-1.02 3.12s1.764-3.6 3.924-6.03c1.637-1.86 3.3-2.82 5.048-2.88 2.055-.075 4.08 1.14 4.08 1.14s-2.04-1.245-4.11-1.17c-1.748.06-3.411-1.02-5.048 2.88-2.16 2.43-3.924 6.03-3.924 6.03s1.05-1.95 1.02-3.12c-.045-1.77-1.515-3.285-1.515-3.285s1.125-.75 2.415-.75c1.29 0 2.31 1.2 2.31 1.2s2.07-1.26 2.07-4.02c0-2.76-2.07-4.02-2.07-4.02s1.02-1.2 2.31-1.2c1.29 0 2.415.75 2.415.75s-1.47-1.515-1.515-3.285c-.03-1.17 1.02-3.12 1.02-3.12s-1.764 3.6-3.924 6.03c-1.637 1.86-3.3 2.82-5.048 2.88-2.055.075-4.08-1.14-4.08-1.14s2.04 1.245 4.11 1.17z"/></svg>
+                </div>
+                <h3 class="font-bold text-lg text-gray-800">Swift</h3>
+                <p class="text-sm text-gray-500 mt-1">iOS, macOS</p>
+            </a>
+            
+            <!-- SQL -->
+            <a href="#" data-language="SQL" class="language-card group flex flex-col items-center justify-center p-6 bg-white rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-in-out">
+                <div class="w-16 h-16 mb-4 text-gray-800 transition-transform duration-300 group-hover:scale-110">
+                   <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><title>PostgreSQL</title><path d="M12.41.37H5.235C3.235.37 3.03 2.08 3.03 2.92v18.16c0 .84.205 2.55 2.205 2.55h10.92c2 0 2.655-1.71 2.655-2.55V8.455l-6.42-8.085zm1.53 10.155H9.62v2.1h4.32v-2.1zM12 15.64c-1.425 0-2.565 1.14-2.565 2.565 0 1.425 1.14 2.565 2.565 2.565s2.565-1.14 2.565-2.565c0-1.425-1.14-2.565-2.565-2.565zm0 3.795c-.69 0-1.245-.555-1.245-1.23s.555-1.23 1.245-1.23 1.245.555 1.245 1.23-.555 1.23-1.245 1.23zM15.48 9.1c0 .87-.705 1.575-1.575 1.575H9.62v-3.15h4.275c.87 0 1.575.705 1.575 1.575zm-1.575-.24c0-.12-.105-.225-.225-.225h-2.73v.9h2.73c.12 0 .225-.105.225-.225v-.45z"/></svg>
+                </div>
+                <h3 class="font-bold text-lg text-gray-800">SQL</h3>
+                <p class="text-sm text-gray-500 mt-1">Databases, Queries</p>
+            </a>
+            
+        </div>
+    </main>
+
+    <!-- Job Roles & Skills Modal -->
+    <div id="jobModal" class="hidden fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50">
+        <div id="modal-content" class="bg-white rounded-lg shadow-2xl w-full max-w-2xl mx-auto p-6 relative max-h-[90vh] flex flex-col">
+            <div class="flex-shrink-0 flex items-center justify-between mb-4">
+                 <button id="backButton" class="hidden text-gray-500 hover:text-gray-800 transition p-1 -ml-2">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                 </button>
+                 <h2 id="modalTitle" class="text-2xl font-bold text-gray-800 text-center flex-grow"></h2>
+                <button id="closeModal" class="text-gray-400 hover:text-gray-800 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div id="modal-list-container" class="text-gray-700 overflow-y-auto">
+                <!-- Content (job roles, skills, or resources) will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript for Mobile Menu and Modal -->
+    <script>
+        // --- Mobile Menu Toggle ---
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // --- Data for Modal ---
+        const resourcesData = {
+            'Python': {
+                // Software & Web Development
+                'Python Developer': {
+                    'Core Python (data types, OOP, error handling)': { websites: [], videos: [], tutorials: [] },
+                    'Python libraries (e.g., requests, os, json)': { websites: [], videos: [], tutorials: [] },
+                    'Version control (Git)': { websites: [], videos: [], tutorials: [] },
+                    'Unit testing (unittest, pytest)': { websites: [], videos: [], tutorials: [] },
+                    'Code quality (PEP8, linters)': { websites: [], videos: [], tutorials: [] }
+                },
+                'Backend Developer': {
+                    'Python frameworks (Django, Flask, FastAPI)': { websites: [], videos: [], tutorials: [] },
+                    'RESTful APIs & Microservices': { websites: [], videos: [], tutorials: [] },
+                    'Databases (SQL & NoSQL)': { websites: [], videos: [], tutorials: [] },
+                    'Authentication & Caching (JWT, Redis)': { websites: [], videos: [], tutorials: [] },
+                    'Async Python & Message Queues': { websites: [], videos: [], tutorials: [] }
+                },
+                'Full-Stack Developer': {
+                    'Backend Frameworks (Django/Flask)': { websites: [], videos: [], tutorials: [] },
+                    'Frontend (HTML, CSS, JavaScript, React/Vue)': { websites: [], videos: [], tutorials: [] },
+                    'REST APIs or GraphQL': { websites: [], videos: [], tutorials: [] },
+                    'Database Integration': { websites: [], videos: [], tutorials: [] },
+                    'DevOps Basics (Docker, CI/CD)': { websites: [], videos: [], tutorials: [] }
+                },
+                'Web API Developer': {
+                    'Frameworks (FastAPI, Django REST Framework)': { websites: [], videos: [], tutorials: [] },
+                    'REST Principles & Design': { websites: [], videos: [], tutorials: [] },
+                    'API Security (OAuth2, JWT)': { websites: [], videos: [], tutorials: [] },
+                    'API Documentation (Swagger/OpenAPI)': { websites: [], videos: [], tutorials: [] },
+                    'API Testing': { websites: [], videos: [], tutorials: [] }
+                },
+
+                // Data Science & Analytics
+                'Data Scientist': {
+                    'Python Libraries (pandas, numpy, scikit-learn)': {
+                        websites: [{ name: 'Scikit-learn Official Docs', url: 'https://scikit-learn.org/stable/' }, { name: 'Kaggle', url: 'https://www.kaggle.com/' }],
+                        videos: [{ name: 'StatQuest with Josh Starmer', url: 'https://www.youtube.com/c/statquest' }, { name: '3Blue1Brown: Neural Networks', url: 'https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi' }],
+                        tutorials: [{ name: 'Google\'s Machine Learning Crash Course', url: 'https://developers.google.com/machine-learning/crash-course' }, { name: 'Fast.ai - Practical Deep Learning', url: 'https://course.fast.ai/' }]
+                    },
+                    'SQL & Data Wrangling': {
+                        websites: [{ name: 'Khan Academy - Statistics', url: 'https://www.khanacademy.org/math/statistics-probability' }],
+                        videos: [{ name: 'The Organic Chemistry Tutor - Statistics Playlist', url: 'https://www.youtube.com/playlist?list=PL0o_zxa4K1BVsziIRsgethiKtnV9BP86s' }],
+                        tutorials: [{ name: 'Stat Trek', url: 'https://stattrek.com/' }]
+                    },
+                    'Machine Learning Algorithms': { websites: [], videos: [], tutorials: [] },
+                    'Data Visualization (matplotlib, seaborn)': { websites: [], videos: [], tutorials: [] },
+                    'Recommendation Systems': { websites: [], videos: [], tutorials: [] }
+                },
+                'Data Analyst': {
+                    'Python (pandas, matplotlib)': { websites: [], videos: [], tutorials: [] },
+                    'Advanced SQL': { websites: [], videos: [], tutorials: [] },
+                    'Dashboarding (Tableau, Power BI)': { websites: [], videos: [], tutorials: [] },
+                    'A/B Testing & Statistics': { websites: [], videos: [], tutorials: [] },
+                    'Financial Data Analysis': { websites: [], videos: [], tutorials: [] }
+                },
+                'Product Analyst': {
+                    'A/B Testing & Experimental Design': { websites: [], videos: [], tutorials: [] },
+                    'User Behavior & Funnel Analysis': { websites: [], videos: [], tutorials: [] },
+                    'Statistical Significance': { websites: [], videos: [], tutorials: [] },
+                    'SQL for Product Metrics': { websites: [], videos: [], tutorials: [] },
+                    'Dashboarding & Data Storytelling': { websites: [], videos: [], tutorials: [] }
+                },
+
+                // AI & Machine Learning
+                'Machine Learning Engineer': {
+                    'ML/DL Frameworks (PyTorch, TensorFlow)': { websites: [], videos: [], tutorials: [] },
+                    'ML Libraries (scikit-learn, xgboost)': { websites: [], videos: [], tutorials: [] },
+                    'MLOps (MLflow, Docker, Airflow)': { websites: [], videos: [], tutorials: [] },
+                    'Feature Engineering & Model Deployment': { websites: [], videos: [], tutorials: [] },
+                    'GPU/TPU Programming': { websites: [], videos: [], tutorials: [] }
+                },
+                'AI Engineer': {
+                    'Deep Learning Frameworks (TensorFlow, PyTorch)': { websites: [], videos: [], tutorials: [] },
+                    'Model Optimization & Tuning': { websites: [], videos: [], tutorials: [] },
+                    'Cloud AI Services (SageMaker, Vertex AI)': { websites: [], videos: [], tutorials: [] },
+                    'Working with Large Datasets': { websites: [], videos: [], tutorials: [] },
+                    'Production Model Deployment': { websites: [], videos: [], tutorials: [] }
+                },
+                'NLP Engineer': {
+                    'Libraries (spaCy, NLTK, HuggingFace Transformers)': { websites: [], videos: [], tutorials: [] },
+                    'Language Models (BERT, GPT)': { websites: [], videos: [], tutorials: [] },
+                    'Text Preprocessing & Vectorization': { websites: [], videos: [], tutorials: [] },
+                    'Sentiment Analysis & Entity Recognition': { websites: [], videos: [], tutorials: [] },
+                    'HuggingFace Ecosystem': { websites: [], videos: [], tutorials: [] }
+                },
+                'Computer Vision Engineer': {
+                    'Libraries (OpenCV, PyTorch, TensorFlow)': { websites: [], videos: [], tutorials: [] },
+                    'Deep Learning for CV (CNNs, YOLO, Detectron2)': { websites: [], videos: [], tutorials: [] },
+                    'Image Preprocessing & Augmentation': { websites: [], videos: [], tutorials: [] },
+                    'Object Detection & Segmentation': { websites: [], videos: [], tutorials: [] },
+                    'Real-time Video Processing': { websites: [], videos: [], tutorials: [] }
+                },
+
+                // DevOps, Cloud & Infrastructure
+                'DevOps Engineer': {
+                    'Python Scripting for Automation': { websites: [], videos: [], tutorials: [] },
+                    'Infrastructure as Code (Terraform, Ansible)': { websites: [], videos: [], tutorials: [] },
+                    'CI/CD Tools (Jenkins, GitHub Actions)': { websites: [], videos: [], tutorials: [] },
+                    'Containers & Orchestration (Docker, Kubernetes)': { websites: [], videos: [], tutorials: [] },
+                    'Monitoring & Logging': { websites: [], videos: [], tutorials: [] }
+                },
+                'Cloud Engineer': {
+                    'Python Cloud SDKs (boto3, google-cloud)': { websites: [], videos: [], tutorials: [] },
+                    'Serverless Computing (AWS Lambda, Cloud Functions)': { websites: [], videos: [], tutorials: [] },
+                    'Cloud Storage & Databases': { websites: [], videos: [], tutorials: [] },
+                    'Infrastructure Automation': { websites: [], videos: [], tutorials: [] },
+                    'IAM & Security Policies': { websites: [], videos: [], tutorials: [] }
+                },
+                'Site Reliability Engineer (SRE)': {
+                    'Monitoring & Alerting (Prometheus, Grafana)': { websites: [], videos: [], tutorials: [] },
+                    'Incident Response Automation': { websites: [], videos: [], tutorials: [] },
+                    'Python for Reliability Checks': { websites: [], videos: [], tutorials: [] },
+                    'CI/CD for Infrastructure': { websites: [], videos: [], tutorials: [] },
+                    'Logging & Tracing': { websites: [], videos: [], tutorials: [] }
+                },
+
+                // Automation & Testing
+                'Automation Engineer': {
+                    'Python Scripting (os, subprocess, schedule)': { websites: [], videos: [], tutorials: [] },
+                    'API & Web Scraping (requests, BeautifulSoup, Selenium)': { websites: [], videos: [], tutorials: [] },
+                    'CI/CD Integration': { websites: [], videos: [], tutorials: [] },
+                    'Task Scheduling (Cron, Airflow)': { websites: [], videos: [], tutorials: [] },
+                    'Regular Expressions & Data Parsing': { websites: [], videos: [], tutorials: [] }
+                },
+                'Software Engineer in Test (SET)': {
+                    'Test Frameworks (pytest, unittest)': { websites: [], videos: [], tutorials: [] },
+                    'UI Testing (Selenium, Playwright)': { websites: [], videos: [], tutorials: [] },
+                    'API Testing (requests, Postman)': { websites: [], videos: [], tutorials: [] },
+                    'Behavior-Driven Development (behave, Gherkin)': { websites: [], videos: [], tutorials: [] },
+                    'Mocking & Assertions': { websites: [], videos: [], tutorials: [] }
+                },
+
+                // Scientific & Academic Computing
+                'Bioinformatics Analyst': {
+                    'BioPython Library': { websites: [], videos: [], tutorials: [] },
+                    'Genomic Data Analysis & NGS': { websites: [], videos: [], tutorials: [] },
+                    'Data Pipelines for Biology': { websites: [], videos: [], tutorials: [] },
+                    'Libraries (pandas, numpy, R)': { websites: [], videos: [], tutorials: [] },
+                    'Sequence Alignment Algorithms': { websites: [], videos: [], tutorials: [] }
+                },
+                'Computational Scientist': {
+                    'Numerical Libraries (numpy, scipy)': { websites: [], videos: [], tutorials: [] },
+                    'Scientific Modeling & Simulation': { websites: [], videos: [], tutorials: [] },
+                    'High-Performance Computing': { websites: [], videos: [], tutorials: [] },
+                    'Data Visualization for Research': { websites: [], videos: [], tutorials: [] },
+                    'Reproducible Research (Jupyter, Git)': { websites: [], videos: [], tutorials: [] }
+                },
+
+                // Finance & FinTech
+                'Quantitative Analyst (Quant)': {
+                    'Numerical Computing (numpy, pandas)': { websites: [], videos: [], tutorials: [] },
+                    'Financial Modeling & Time Series Analysis': { websites: [], videos: [], tutorials: [] },
+                    'Algorithmic Trading & Backtesting': { websites: [], videos: [], tutorials: [] },
+                    'Risk Modeling (Monte Carlo, VaR)': { websites: [], videos: [], tutorials: [] },
+                    'Python with MATLAB or R': { websites: [], videos: [], tutorials: [] }
+                },
+                'Blockchain Developer': {
+                    'Smart Contracts (Ethereum, Web3.py)': { websites: [], videos: [], tutorials: [] },
+                    'Decentralized Applications (dApps)': { websites: [], videos: [], tutorials: [] },
+                    'Cryptographic Algorithms': { websites: [], videos: [], tutorials: [] },
+                    'Blockchain APIs & Token Standards': { websites: [], videos: [], tutorials: [] },
+                    'Consensus Mechanisms': { websites: [], videos: [], tutorials: [] }
+                },
+
+                // Hardware, Robotics & Gaming
+                'Robotics Engineer': {
+                    'ROS / ROS2': { websites: [], videos: [], tutorials: [] },
+                    'Python & C++ Integration': { websites: [], videos: [], tutorials: [] },
+                    'Sensor Data Processing': { websites: [], videos: [], tutorials: [] },
+                    'Robot Kinematics & Control': { websites: [], videos: [], tutorials: [] },
+                    'Simulation (Gazebo)': { websites: [], videos: [], tutorials: [] }
+                },
+                'Game Developer': {
+                    'Game Engines (Pygame, Panda3D)': { websites: [], videos: [], tutorials: [] },
+                    'Game Loops, Events, & Rendering': { websites: [], videos: [], tutorials: [] },
+                    '2D/3D Graphics & Physics': { websites: [], videos: [], tutorials: [] },
+                    'Shader Programming (via Python bindings)': { websites: [], videos: [], tutorials: [] },
+                    'Simulation for Games': { websites: [], videos: [], tutorials: [] }
+                }
+            },
+            'Go': {
+                'Backend Engineer': {
+                    'Goroutines & Channels': { websites: [], videos: [], tutorials: [] },
+                    'Microservices': { websites: [], videos: [], tutorials: [] },
+                    'gRPC': { websites: [], videos: [], tutorials: [] },
+                    'Databases (SQL/NoSQL)': { websites: [], videos: [], tutorials: [] },
+                },
+                'Cloud Engineer': {
+                    'AWS/GCP/Azure SDKs': { websites: [], videos: [], tutorials: [] },
+                    'Terraform': { websites: [], videos: [], tutorials: [] },
+                    'Docker & Kubernetes': { websites: [], videos: [], tutorials: [] },
+                    'Distributed Systems': { websites: [], videos: [], tutorials: [] },
+                },
+                 'Site Reliability Engineer (SRE)': {
+                    'System Monitoring (Prometheus)': { websites: [], videos: [], tutorials: [] },
+                    'Automation': { websites: [], videos: [], tutorials: [] },
+                    'Infrastructure as Code': { websites: [], videos: [], tutorials: [] },
+                    'Incident Response': { websites: [], videos: [], tutorials: [] },
+                },
+                'DevOps Engineer': {
+                    'CI/CD with Go': { websites: [], videos: [], tutorials: [] },
+                    'Scripting & Automation': { websites: [], videos: [], tutorials: [] },
+                    'Kubernetes Controllers': { websites: [], videos: [], tutorials: [] },
+                    'Infrastructure Tooling': { websites: [], videos: [], tutorials: [] },
+                },
+                'Systems Programmer': {
+                    'Concurrency Patterns': { websites: [], videos: [], tutorials: [] },
+                    'Networking Protocols': { websites: [], videos: [], tutorials: [] },
+                    'Performance Optimization': { websites: [], videos: [], tutorials: [] },
+                    'Linux Internals': { websites: [], videos: [], tutorials: [] },
+                }
+            },
+            'Rust': {
+                'Systems Engineer': {
+                    'Memory Management (Ownership & Borrowing)': { websites: [], videos: [], tutorials: [] },
+                    'Concurrency': { websites: [], videos: [], tutorials: [] },
+                    'Low-level Optimization': { websites: [], videos: [], tutorials: [] },
+                    'FFI (Foreign Function Interface)': { websites: [], videos: [], tutorials: [] },
+                },
+                'Blockchain Developer': {
+                    'Cryptography': { websites: [], videos: [], tutorials: [] },
+                    'Smart Contracts (Solana, Substrate)': { websites: [], videos: [], tutorials: [] },
+                    'Web3.js Integration': { websites: [], videos: [], tutorials: [] },
+                    'Decentralized Protocols': { websites: [], videos: [], tutorials: [] },
+                },
+                'Game Developer': {
+                    'Game Engines (Bevy/Fyrox)': { websites: [], videos: [], tutorials: [] },
+                    'WGPU (WebGPU API)': { websites: [], videos: [], tutorials: [] },
+                    'Performance Profiling': { websites: [], videos: [], tutorials: [] },
+                    'Entity Component System (ECS)': { websites: [], videos: [], tutorials: [] },
+                },
+                'Embedded Systems Engineer': {
+                    'RTOS': { websites: [], videos: [], tutorials: [] },
+                    'Microcontrollers (ARM Cortex)': { websites: [], videos: [], tutorials: [] },
+                    'Firmware Development': { websites: [], videos: [], tutorials: [] },
+                    'Hardware Interfacing': { websites: [], videos: [], tutorials: [] },
+                },
+                'Cloud Native Developer': {
+                    'WebAssembly (Wasm)': { websites: [], videos: [], tutorials: [] },
+                    'High-Performance Microservices': { websites: [], videos: [], tutorials: [] },
+                    'Kubernetes Operators': { websites: [], videos: [], tutorials: [] },
+                    'Async Programming (Tokio)': { websites: [], videos: [], tutorials: [] },
+                }
+            },
+            'Java': {
+                'Enterprise Developer': {
+                    'Spring Framework': { websites: [], videos: [], tutorials: [] },
+                    'Hibernate/JPA': { websites: [], videos: [], tutorials: [] },
+                    'Microservices': { websites: [], videos: [], tutorials: [] },
+                    'Maven/Gradle': { websites: [], videos: [], tutorials: [] },
+                },
+                'Android Developer': {
+                    'Kotlin/Java': { websites: [], videos: [], tutorials: [] },
+                    'Android SDK': { websites: [], videos: [], tutorials: [] },
+                    'Jetpack Compose': { websites: [], videos: [], tutorials: [] },
+                    'REST APIs & Networking': { websites: [], videos: [], tutorials: [] },
+                },
+                'Big Data Engineer': {
+                    'Hadoop Ecosystem': { websites: [], videos: [], tutorials: [] },
+                    'Apache Spark': { websites: [], videos: [], tutorials: [] },
+                    'Apache Kafka': { websites: [], videos: [], tutorials: [] },
+                    'ETL Processes': { websites: [], videos: [], tutorials: [] },
+                },
+                'Backend Developer': {
+                    'Spring Boot': { websites: [], videos: [], tutorials: [] },
+                    'RESTful APIs': { websites: [], videos: [], tutorials: [] },
+                    'SQL/NoSQL Databases': { websites: [], videos: [], tutorials: [] },
+                    'Cloud Services (AWS/Azure)': { websites: [], videos: [], tutorials: [] },
+                },
+                'Software Architect': {
+                    'System Design': { websites: [], videos: [], tutorials: [] },
+                    'Design Patterns': { websites: [], videos: [], tutorials: [] },
+                    'Microservices Architecture': { websites: [], videos: [], tutorials: [] },
+                    'Cloud Native Principles': { websites: [], videos: [], tutorials: [] },
+                }
+            },
+            'C++': {
+                'Game Developer': {
+                    'Unreal Engine': { websites: [], videos: [], tutorials: [] },
+                    '3D Graphics (OpenGL/DirectX)': { websites: [], videos: [], tutorials: [] },
+                    'Physics Engines': { websites: [], videos: [], tutorials: [] },
+                    'Multiplayer Networking': { websites: [], videos: [], tutorials: [] },
+                },
+                'Embedded Systems Engineer': {
+                    'RTOS': { websites: [], videos: [], tutorials: [] },
+                    'Microcontrollers': { websites: [], videos: [], tutorials: [] },
+                    'Device Drivers': { websites: [], videos: [], tutorials: [] },
+                    'Hardware Debugging': { websites: [], videos: [], tutorials: [] },
+                },
+                'Quantitative Analyst': {
+                    'Financial Modeling': { websites: [], videos: [], tutorials: [] },
+                    'Algorithm Trading': { websites: [], videos: [], tutorials: [] },
+                    'Statistical Analysis': { websites: [], videos: [], tutorials: [] },
+                    'High-Frequency Trading (HFT)': { websites: [], videos: [], tutorials: [] },
+                },
+                'Robotics Engineer': {
+                    'ROS (Robot Operating System)': { websites: [], videos: [], tutorials: [] },
+                    'Control Systems': { websites: [], videos: [], tutorials: [] },
+                    'Computer Vision (OpenCV)': { websites: [], videos: [], tutorials: [] },
+                    'Sensor Integration': { websites: [], videos: [], tutorials: [] },
+                },
+                'HPC Developer': {
+                    'Parallel Computing (MPI/OpenMP)': { websites: [], videos: [], tutorials: [] },
+                    'CUDA for GPGPU': { websites: [], videos: [], tutorials: [] },
+                    'Performance Optimization': { websites: [], videos: [], tutorials: [] },
+                    'Scientific Computing': { websites: [], videos: [], tutorials: [] },
+                }
+            },
+            'C': {
+                'Embedded Systems Engineer': {
+                    'Microcontroller Programming': { websites: [], videos: [], tutorials: [] },
+                    'Device Drivers': { websites: [], videos: [], tutorials: [] },
+                    'RTOS': { websites: [], videos: [], tutorials: [] },
+                    'I2C/SPI Protocols': { websites: [], videos: [], tutorials: [] },
+                },
+                'Operating Systems Developer': {
+                    'Kernel Programming': { websites: [], videos: [], tutorials: [] },
+                    'System Calls': { websites: [], videos: [], tutorials: [] },
+                    'Memory Management': { websites: [], videos: [], tutorials: [] },
+                    'File Systems': { websites: [], videos: [], tutorials: [] },
+                },
+                 'Firmware Engineer': {
+                    'Bootloaders': { websites: [], videos: [], tutorials: [] },
+                    'Hardware Bring-up': { websites: [], videos: [], tutorials: [] },
+                    'Low-level Debugging': { websites: [], videos: [], tutorials: [] },
+                    'Assembly Language': { websites: [], videos: [], tutorials: [] },
+                },
+                'Network Programmer': {
+                    'Socket Programming': { websites: [], videos: [], tutorials: [] },
+                    'TCP/IP Stack': { websites: [], videos: [], tutorials: [] },
+                    'Protocol Design': { websites: [], videos: [], tutorials: [] },
+                    'Low-level Packet Manipulation': { websites: [], videos: [], tutorials: [] },
+                },
+                'Compiler Developer': {
+                    'Lexing & Parsing (Lex/Yacc)': { websites: [], videos: [], tutorials: [] },
+                    'Abstract Syntax Trees (AST)': { websites: [], videos: [], tutorials: [] },
+                    'LLVM': { websites: [], videos: [], tutorials: [] },
+                    'Code Generation': { websites: [], videos: [], tutorials: [] },
+                }
+            },
+            'JavaScript': {
+                'Frontend Developer': {
+                    'React/Angular/Vue.js': { websites: [], videos: [], tutorials: [] },
+                    'HTML5 & CSS3': { websites: [], videos: [], tutorials: [] },
+                    'Webpack/Vite': { websites: [], videos: [], tutorials: [] },
+                    'Responsive Design': { websites: [], videos: [], tutorials: [] },
+                },
+                'Backend Developer (Node.js)': {
+                    'Node.js & Express.js': { websites: [], videos: [], tutorials: [] },
+                    'Databases (MongoDB/PostgreSQL)': { websites: [], videos: [], tutorials: [] },
+                    'GraphQL': { websites: [], videos: [], tutorials: [] },
+                    'Authentication': { websites: [], videos: [], tutorials: [] },
+                },
+                'Full-Stack Developer': {
+                    'MERN/MEAN Stack': { websites: [], videos: [], tutorials: [] },
+                    'CI/CD': { websites: [], videos: [], tutorials: [] },
+                    'Cloud Deployment': { websites: [], videos: [], tutorials: [] },
+                    'System Architecture': { websites: [], videos: [], tutorials: [] },
+                },
+                'Mobile App Developer (React Native)': {
+                    'React Native Framework': { websites: [], videos: [], tutorials: [] },
+                    'State Management (Redux/MobX)': { websites: [], videos: [], tutorials: [] },
+                    'Native Module Integration': { websites: [], videos: [], tutorials: [] },
+                    'App Store Deployment': { websites: [], videos: [], tutorials: [] },
+                },
+                'QA Automation Engineer': {
+                    'Cypress/Selenium/Playwright': { websites: [], videos: [], tutorials: [] },
+                    'Jest/Mocha': { websites: [], videos: [], tutorials: [] },
+                    'API Testing (Postman)': { websites: [], videos: [], tutorials: [] },
+                    'Test Framework Design': { websites: [], videos: [], tutorials: [] },
+                }
+            },
+            'TypeScript': {
+                'Frontend Developer': {
+                    'React/Angular with TypeScript': { websites: [], videos: [], tutorials: [] },
+                    'Strong Typing (Interfaces & Generics)': { websites: [], videos: [], tutorials: [] },
+                    'State Management (Redux/Zustand)': { websites: [], videos: [], tutorials: [] },
+                    'Build Tools (Webpack/Vite)': { websites: [], videos: [], tutorials: [] },
+                },
+                'Full-Stack Engineer': {
+                    'Next.js/NestJS': { websites: [], videos: [], tutorials: [] },
+                    'TypeORM/Prisma': { websites: [], videos: [], tutorials: [] },
+                    'GraphQL with TypeScript': { websites: [], videos: [], tutorials: [] },
+                    'End-to-end Testing': { websites: [], videos: [], tutorials: [] },
+                },
+                'Node.js Backend Developer': {
+                    'Building Type-Safe APIs': { websites: [], videos: [], tutorials: [] },
+                    'Express.js/Fastify with TS': { websites: [], videos: [], tutorials: [] },
+                    'Database ORMs': { websites: [], videos: [], tutorials: [] },
+                    'Dependency Injection': { websites: [], videos: [], tutorials: [] },
+                },
+                'Software Architect': {
+                    'Domain-Driven Design (DDD)': { websites: [], videos: [], tutorials: [] },
+                    'Scalable Architectures': { websites: [], videos: [], tutorials: [] },
+                    'Code Quality Tooling': { websites: [], videos: [], tutorials: [] },
+                    'Monorepo Management': { websites: [], videos: [], tutorials: [] },
+                }
+            },
+            'Swift': {
+                'iOS Developer': {
+                    'SwiftUI/UIKit': { websites: [], videos: [], tutorials: [] },
+                    'Core Data': { websites: [], videos: [], tutorials: [] },
+                    'Combine & Async/Await': { websites: [], videos: [], tutorials: [] },
+                    'XCTest': { websites: [], videos: [], tutorials: [] },
+                },
+                'macOS Developer': {
+                    'AppKit': { websites: [], videos: [], tutorials: [] },
+                    'Core Animation': { websites: [], videos: [], tutorials: [] },
+                    'System Extensions': { websites: [], videos: [], tutorials: [] },
+                    'Mac Catalyst': { websites: [], videos: [], tutorials: [] },
+                },
+                'watchOS Developer': {
+                    'WatchKit & SwiftUI': { websites: [], videos: [], tutorials: [] },
+                    'HealthKit Integration': { websites: [], videos: [], tutorials: [] },
+                    'Creating Complications': { websites: [], videos: [], tutorials: [] },
+                    'Standalone Watch Apps': { websites: [], videos: [], tutorials: [] },
+                },
+                'Server-Side Swift Developer': {
+                    'Vapor/Kitura Frameworks': { websites: [], videos: [], tutorials: [] },
+                    'Building REST APIs': { websites: [], videos: [], tutorials: [] },
+                    'Fluent ORM': { websites: [], videos: [], tutorials: [] },
+                    'Deploying to Cloud/Docker': { websites: [], videos: [], tutorials: [] },
+                }
+            },
+            'SQL': {
+                'Database Administrator (DBA)': {
+                    'Performance Tuning': { websites: [], videos: [], tutorials: [] },
+                    'Backup & Recovery': { websites: [], videos: [], tutorials: [] },
+                    'Security Management': { websites: [], videos: [], tutorials: [] },
+                    'Schema Design': { websites: [], videos: [], tutorials: [] },
+                },
+                'Data Analyst': {
+                    'Complex Queries (Window Functions, CTEs)': { websites: [], videos: [], tutorials: [] },
+                    'Data Warehousing': { websites: [], videos: [], tutorials: [] },
+                    'ETL Processes': { websites: [], videos: [], tutorials: [] },
+                    'BI Tools (Tableau, Power BI)': { websites: [], videos: [], tutorials: [] },
+                },
+                'Data Engineer': {
+                    'Building Data Pipelines': { websites: [], videos: [], tutorials: [] },
+                    'Query Optimization': { websites: [], videos: [], tutorials: [] },
+                    'Database Migration': { websites: [], videos: [], tutorials: [] },
+                    'Big Data Technologies (Spark, Hadoop)': { websites: [], videos: [], tutorials: [] },
+                },
+                'Business Intelligence (BI) Developer': {
+                    'ETL Development': { websites: [], videos: [], tutorials: [] },
+                    'Reporting Tools (Tableau/Power BI)': { websites: [], videos: [], tutorials: [] },
+                    'Data Modeling': { websites: [], videos: [], tutorials: [] },
+                    'DAX/MDX': { websites: [], videos: [], tutorials: [] },
+                },
+                'Data Architect': {
+                    'Database Design & Modeling': { websites: [], videos: [], tutorials: [] },
+                    'Data Governance': { websites: [], videos: [], tutorials: [] },
+                    'Cloud Databases (RDS, BigQuery)': { websites: [], videos: [], tutorials: [] },
+                    'Data Warehousing Strategy': { websites: [], videos: [], tutorials: [] },
+                }
+            }
+        };
+
+
+        // --- Modal Logic ---
+        const languageCards = document.querySelectorAll('.language-card');
+        const modal = document.getElementById('jobModal');
+        const closeModalBtn = document.getElementById('closeModal');
+        const backButton = document.getElementById('backButton');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalListContainer = document.getElementById('modal-list-container');
+        
+        let stateHistory = []; // To manage back button navigation
+
+        const updateModalState = (newState) => {
+            stateHistory.push(newState);
+            renderState(newState);
+        }
+
+        const goBack = () => {
+            if (stateHistory.length > 1) {
+                stateHistory.pop();
+                renderState(stateHistory[stateHistory.length - 1]);
+            }
+        };
+
+        const renderState = (state) => {
+            const { view, language, role, skill } = state;
+            modalListContainer.innerHTML = ''; // Clear previous content
+
+            switch (view) {
+                case 'roles':
+                    renderJobRoles(language);
+                    break;
+                case 'skills':
+                    renderSkills(language, role);
+                    break;
+                case 'resources':
+                    renderResources(language, role, skill);
+                    break;
+            }
+        };
+        
+        const renderJobRoles = (language) => {
+            const roles = Object.keys(resourcesData[language] || {});
+            
+            modalTitle.innerHTML = `Job Roles for <span class="text-indigo-600">${language}</span>`;
+            
+            const list = document.createElement('ul');
+            list.className = 'space-y-1';
+
+            if (roles.length > 0) {
+                roles.forEach(role => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<a href="#" data-role="${role}" class="job-role-link block p-2 -mx-2 rounded-md hover:bg-gray-100 transition duration-150 ease-in-out">${role}</a>`;
+                    list.appendChild(li);
+                });
+            } else {
+                 list.innerHTML = `<li class="text-gray-500">No job roles found for this language.</li>`;
+            }
+            
+            modalListContainer.appendChild(list);
+            backButton.classList.add('hidden');
+        };
+        
+        const renderSkills = (language, role) => {
+            const skills = Object.keys(resourcesData[language]?.[role] || {});
+
+            modalTitle.innerHTML = `Skills for <span class="text-indigo-600">${role}</span>`;
+
+            const list = document.createElement('ul');
+            list.className = 'space-y-1';
+
+            if (skills.length > 0) {
+                 skills.forEach(skill => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<a href="#" data-skill="${skill}" class="skill-link block p-2 -mx-2 rounded-md hover:bg-gray-100 transition duration-150 ease-in-out">${skill}</a>`;
+                    list.appendChild(li);
+                });
+            } else {
+                list.innerHTML = `<li class="text-gray-500">No skills found.</li>`;
+            }
+
+            modalListContainer.appendChild(list);
+            backButton.classList.remove('hidden');
+        };
+
+        const renderResources = (language, role, skill) => {
+            const resources = resourcesData[language]?.[role]?.[skill] || { websites: [], videos: [], tutorials: [] };
+            
+            modalTitle.innerHTML = `Resources for <span class="text-indigo-600">${skill}</span>`;
+
+            const container = document.createElement('div');
+            container.className = 'space-y-4';
+
+            const createResourceSection = (title, items) => {
+                if (items && items.length > 0) {
+                    const section = document.createElement('div');
+                    const h3 = document.createElement('h3');
+                    h3.className = 'font-semibold text-gray-800 mb-2 border-b pb-1';
+                    h3.textContent = title;
+                    section.appendChild(h3);
+
+                    const ul = document.createElement('ul');
+                    ul.className = 'list-disc list-inside space-y-1';
+                    items.forEach(item => {
+                        const li = document.createElement('li');
+                        li.innerHTML = `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline">${item.name}</a>`;
+                        ul.appendChild(li);
+                    });
+                    section.appendChild(ul);
+                    return section;
+                }
+                return null;
+            };
+
+            const websitesSection = createResourceSection('Websites', resources.websites);
+            const videosSection = createResourceSection('YouTube Videos', resources.videos);
+            const tutorialsSection = createResourceSection('Tutorials & Courses', resources.tutorials);
+
+            if (websitesSection) container.appendChild(websitesSection);
+            if (videosSection) container.appendChild(videosSection);
+            if (tutorialsSection) container.appendChild(tutorialsSection);
+
+            if (!websitesSection && !videosSection && !tutorialsSection) {
+                container.innerHTML = `<p class="text-gray-500">No resources have been added for this skill yet.</p>`;
+            }
+
+            modalListContainer.appendChild(container);
+            backButton.classList.remove('hidden');
+        };
+
+        // Event listener for opening the modal
+        languageCards.forEach(card => {
+            card.addEventListener('click', (event) => {
+                event.preventDefault();
+                const language = card.dataset.language;
+                stateHistory = []; // Reset history
+                updateModalState({ view: 'roles', language });
+                modal.classList.remove('hidden');
+            });
+        });
+        
+        // Event listeners for navigating inside the modal
+        modalListContainer.addEventListener('click', (event) => {
+            event.preventDefault();
+            const currentState = stateHistory[stateHistory.length - 1];
+
+            const roleLink = event.target.closest('.job-role-link');
+            if (roleLink) {
+                const role = roleLink.dataset.role;
+                updateModalState({ view: 'skills', language: currentState.language, role });
+                return;
+            }
+
+            const skillLink = event.target.closest('.skill-link');
+            if (skillLink) {
+                const skill = skillLink.dataset.skill;
+                updateModalState({ view: 'resources', language: currentState.language, role: currentState.role, skill });
+                return;
+            }
+        });
+
+        backButton.addEventListener('click', (event) => {
+            event.preventDefault();
+            goBack();
+        });
+
+        // Functions to close the modal
+        const closeModal = () => {
+            modal.classList.add('hidden');
+        };
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+        
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
